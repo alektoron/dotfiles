@@ -1,4 +1,11 @@
 dotfiles:
 	@bash ./install.sh
-dry-dotfiles
-    @bash ./install.sh --dry-run
+
+force:
+	./install.sh --force
+
+test:
+	./install.sh --test
+
+dry-dotfiles:
+	./install.sh --dry-run

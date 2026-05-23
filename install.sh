@@ -2,6 +2,8 @@
 set -euo pipefail
 
 DRY_RUN=false
+FORCE=false
+TEST_MODE=false
 
 show_help() {
     cat << EOF
@@ -10,15 +12,17 @@ Usage: $(basename "$0") [OPTIONS]
 Options:
   -h, --help              Show this help message and exit
   -n, --dry-run           Stow dry run
+  -f, --force             Stow --adapt (force)
+  -t, --test              Test mode
 Examples:
   $(basename "$0") 
-  $(basename "$0") --dry-run
+  $(basename "$0") --dry-run -f
   $(basename "$0") --help
+  $(basename "$0") -t
 EOF
 }
 
-# Parse command line arguments
-while getopts ":hvo:f-:" opt; do
+while getopts ":hnft-:" opt; do
     case $opt in
         h)  # -h
             show_help
@@ -27,8 +31,14 @@ while getopts ":hvo:f-:" opt; do
         n)  # -n
             DRY_RUN=true
             ;;
-        -)  # Long options (--help, --dry-run, etc.)
-            case "$OPTARG" in
+        f)  # -f
+            FORCE=true
+            ;;
+        t)  # -t
+            TEST_MODE=true
+            ;;
+        -)  # Long options
+            case "${OPTARG}" in
                 help)
                     show_help
                     exit 0
@@ -36,15 +46,21 @@ while getopts ":hvo:f-:" opt; do
                 dry-run)
                     DRY_RUN=true
                     ;;
+                force)
+                    FORCE=true
+                    ;;
+                test)
+                    TEST_MODE=true
+                    ;;
                 *)
-                    echo "Unknown option --$OPTARG" >&2
+                    echo "Unknown option --${OPTARG}" >&2
                     show_help
                     exit 1
                     ;;
             esac
             ;;
         \?)
-            echo "Invalid option: -$OPTARG" >&2
+            echo "Invalid option: -${OPTARG}" >&2
             show_help
             exit 1
             ;;
@@ -88,6 +104,27 @@ fi
 
 echo "Started stowing packages"
 
+STOW_OPTS=("--restow" "-v" "-t")
+
+if [[ "$DRY_RUN" == true ]]; then
+    STOW_OPTS+=("-n")
+fi
+
+if [[ "$FORCE" == true ]]; then
+    STOW_OPTS+=("--adopt")
+fi
+
+echo "Reading '$CONFIG_FILE' ... Found ${#PACKAGES[@]} package(s)"
+echo "Started stowing packages..."
+
+if [[ "$TEST_MODE" == true ]]; then
+    echo "=== TEST MODE ==="
+    echo "Packages: ${PACKAGES[*]}"
+    echo "Command: stow ${STOW_OPTS[*]} "$HOME" <package>"
+    echo "================="
+    exit 0
+fi
+
 for pkg in "${PACKAGES[@]}"; do
     if [[ ! -d "$pkg" ]]; then
         echo "Warning: Directory '$pkg' not found, skipping..." >&2
@@ -95,12 +132,7 @@ for pkg in "${PACKAGES[@]}"; do
     fi
     
     echo "Stowing $pkg..."
-    if [[ $DRY_RUN ]]; then
-        echo "Dry run"
-        stow --restow -n -v -t ~ "$pkg" || echo "Failed to restow $pkg" >&2
-    else  
-        stow --restow -v -t ~ "$pkg" || echo "Failed to restow $pkg" >&2
-    fi
+    stow "${STOW_OPTS[@]}" "$HOME" "$pkg" || echo "Failed to stow $pkg" >&2
 done
 
 echo "Dotfiles stowed successfully!"
