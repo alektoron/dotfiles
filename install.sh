@@ -22,47 +22,35 @@ Examples:
 EOF
 }
 
-while getopts ":hnft-:" opt; do
-    case $opt in
-        h)  # -h
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -h|--help)  # -h
             show_help
             exit 0
             ;;
-        n)  # -n
+        -n|--dry-run)  # -n
             DRY_RUN=true
+            shift
             ;;
-        f)  # -f
+        -f|--force)  # -f
             FORCE=true
+            shift
             ;;
-        t)  # -t
+        -t|--test)  # -t
             TEST_MODE=true
+            shift
             ;;
-        -)  # Long options
-            case "${OPTARG}" in
-                help)
-                    show_help
-                    exit 0
-                    ;;
-                dry-run)
-                    DRY_RUN=true
-                    ;;
-                force)
-                    FORCE=true
-                    ;;
-                test)
-                    TEST_MODE=true
-                    ;;
-                *)
-                    echo "Unknown option --${OPTARG}" >&2
-                    show_help
-                    exit 1
-                    ;;
-            esac
+        --)  # End of options
+            shift
+            break
             ;;
-        \?)
-            echo "Invalid option: -${OPTARG}" >&2
+        -*)  # Unknown option
+            echo "Error: Unknown option $1" >&2
             show_help
             exit 1
+            ;;
+        *)   # Positional argument
+            break
             ;;
     esac
 done
@@ -104,7 +92,7 @@ fi
 
 echo "Started stowing packages"
 
-STOW_OPTS=("--restow" "-v" "-t")
+STOW_OPTS=("--restow" "-v" "-t" "$HOME")
 
 if [[ "$DRY_RUN" == true ]]; then
     STOW_OPTS+=("-n")
@@ -120,7 +108,7 @@ echo "Started stowing packages..."
 if [[ "$TEST_MODE" == true ]]; then
     echo "=== TEST MODE ==="
     echo "Packages: ${PACKAGES[*]}"
-    echo "Command: stow ${STOW_OPTS[*]} "$HOME" <package>"
+    echo "Command: stow ${STOW_OPTS[*]} ~ <package>"
     echo "================="
     exit 0
 fi
@@ -132,7 +120,7 @@ for pkg in "${PACKAGES[@]}"; do
     fi
     
     echo "Stowing $pkg..."
-    stow "${STOW_OPTS[@]}" "$HOME" "$pkg" || echo "Failed to stow $pkg" >&2
+    stow "${STOW_OPTS[@]}" "$pkg" || echo "Failed to stow $pkg" >&2
 done
 
 echo "Dotfiles stowed successfully!"
