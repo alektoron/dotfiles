@@ -9,3 +9,6 @@ test:
 
 dry-dotfiles:
 	./install.sh --dry-run
+
+udev-gpu:
+	./hypr/.config/hypr/scripts/install-udev.sh

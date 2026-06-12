@@ -8,3 +8,5 @@ waybar
 hypr
 xmonad
 xmobar
+dunst
+wallpapers
