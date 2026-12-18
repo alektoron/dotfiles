@@ -1,3 +1,2 @@
-export PATH=$PATH:/home/bjorn/.local/bin
-export STARSHIP_CONFIG=~/.config/starship.toml
-export STARSHIP_CACHE=~/.starship/cache
+export FINANCE_POSTGRES_PASSWORD=postgres
+export JWT_SECRET_KEY=yet-secret-key
