@@ -1,27 +1,12 @@
+
 [env]
 TERM = "xterm-256color"
 
 [general]
+
+
 live_config_reload = true
 import = [
-    "~/.config/alacritty/themes/themes/gruvbox_material_hard_dark.toml"
+    "~/.config/alacritty/themes/themes/gruvbox_dark.toml"
 ]
 
-[font]
-size = 9.0
-
-[font.bold]
-family = "JetBrainsMono Nerd Font"
-style = "Heavy"
-
-[font.bold_italic]
-family = "JetBrainsMono Nerd Font"
-style = "Heavy Italic"
-
-[font.italic]
-family = "JetBrainsMono Nerd Font"
-style = "Medium Italic"
-
-[font.normal]
-family = "JetBrainsMono Nerd Font"
-style = "Medium"
