@@ -35,6 +35,7 @@ Config {
         , Run Com "tool/pacupdate" [] "pacupdate" 36000
         , Run Com ".config/xmobar/scripts/gpu_temp.sh" [] "gpu_temp" 10
         , Run Com ".config/xmobar/scripts/gpu_usage.sh" [] "gpu_usage" 10
+	, Run Com ".config/xmobar/scripts/github.sh" [] "gh_notifications" 300
         -- Echos a "battery" icon in front of the pacman updates.
         , Run Com "echo" ["<fn=2>\xf242</fn>"] "baticon" 3600
         , Run Kbd [("ru", "<box type=Bottom width=2 mb=2 color=#f3f6f4><fc=#f3f6f4>RU</fc></box>"), ("us", "<box type=Bottom width=2 mb=2 color=#f3f6f4><fc=#f3f6f4>US</fc></box>")]
@@ -43,7 +44,7 @@ Config {
         , Run BatteryP ["BAT0"] 
                        ["-t", "<box type=Bottom width=2 mb=2 color=#BF616A><fc=#BF616A><acstatus> (<left>%)</fc></box>"
                         , "-L", "10", "-H", "12", "-p", "3"
-                        , "--", "-O", "AC: <watts>W", "-i", "AC", "-o", "BAT: <timeleft>"
+                        , "--", "-O", "AC: <watts>W", "-i", "AC", "-o", "BAT: <watts>W <timeleft>"
                        ] 360
         -- Time and date
         , Run Date "<box type=Bottom width=2 mb=2 color=#A3BE8C><fc=#A3BE8C>%a %Y-%m-%d %X</fc></box>" "date" 10
@@ -52,5 +53,5 @@ Config {
     ]
     , sepChar = "%"
     , alignSep = "}{"
-    , template = " %UnsafeStdinReader% }{ <box type=Bottom width=2 mb=2 color=#A3BE8C><fc=#A3BE8C><action=`alacritty -e htop`>CPU: %cpu% %multicoretemp%</action></fc></box>  %gpu_temp%   %memory% %gpu_usage%  %disku%   <box type=Bottom width=2 mb=2 color=#88C0D0><fc=#88C0D0><action=`alacritty -e sudo pacman -Syu`>%pacupdate%</action></fc></box>   %bright%   %battery%   %kbd%   %date% "
+    , template = " %UnsafeStdinReader% }{ <box type=Bottom width=2 mb=2 color=#A3BE8C><fc=#A3BE8C><action=`alacritty -e htop`>CPU: %cpu% %multicoretemp%</action></fc></box>  %gpu_temp%   %memory% %gpu_usage%  %disku%   <box type=Bottom width=2 mb=2 color=#88C0D0><fc=#88C0D0><action=`alacritty -e sudo pacman -Syu`>%pacupdate%</action></fc></box> %gh_notifications%   %bright%   %battery%   %kbd%   %date%  " 
 }

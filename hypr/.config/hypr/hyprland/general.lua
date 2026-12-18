@@ -1,15 +1,3 @@
-hl.gesture({
-    fingers = 3,
-    direction = "pinch",
-    action = "fullscreen"
-})
-
-hl.gesture({
-    fingers = 3,
-    direction = "horizontal",
-    action = "workspace"
-})
-
 hl.config({
     general = {
         gaps_in = 2,
@@ -20,10 +8,10 @@ hl.config({
 
         col = {
             active_border = {
-                colors = { "rgba(33ccffee)", "rgba(00ff99ee)"},
+                colors = { "rgba(89b4faee)", "rgba(cba6f7ee)", "rgba(f5c2e7ee)" },
                 angle = 45
             },
-            inactive_border = "rgba(595959aa)"
+            inactive_border = "rgba(313244aa)"
         },
 
         resize_on_border = true,
@@ -31,7 +19,9 @@ hl.config({
         layout = "dwindle",
 
         snap = {
-            enabled = true
+            enabled = true,
+	    window_gap = 10,
+            monitor_gap = 10
         }
 
     },
@@ -59,9 +49,9 @@ hl.config({
         },
         shadow = {
             enabled = true,
-            range = 20,
+            range = 3,
             offset = {0, 2},
-            render_power = 10,
+            render_power = 4,
             color = "rgba(00000020)"
 
         },
@@ -82,7 +72,7 @@ hl.config({
         no_break_fs_vrr = 0,
         no_hardware_cursors = 0,
         zoom_factor = 1.0,
-        inactive_timeout = 120,
+        inactive_timeout = 5,
         hide_on_key_press = true
     },
     input = {
@@ -150,7 +140,7 @@ hl.curve("quick", {
 hl.animation({
     leaf = "global",
     enabled = true,
-    speed = 100,
+    speed = 5,
     bezier = "default"
 })
 

@@ -22,8 +22,11 @@ if not file_exists(nvidia_udev) then
 end
 
 hl.env("AQ_DRM_DEVICES", "/dev/dri/intel-igpu:/dev/dri/nvidia-dgpu")
+hl.env("AQ_FORCE_LINEAR_BLIT", "0")
+hl.env("AQ_NO_MODIFIERS", "1")
+hl.env("GBM_BACKEND", "nvidia-drm")
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
-hl.env("__GL_SYNC_TO_VBLANK", "1")
+-- hl.env("__GL_SYNC_TO_VBLANK", "1")
 hl.env("NVD_BACKEND", "direct")
--- hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 

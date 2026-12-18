@@ -15,3 +15,4 @@ function runOnce() {
 runOnce lxsession
 runOnce nm-applet 
 runOnce volumeicon
+runOnce cbatticon

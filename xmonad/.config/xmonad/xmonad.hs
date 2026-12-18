@@ -54,8 +54,8 @@ myBorderWidth = 2
 myNormColor = "#000000"
 myFocusColor = "#bcbcbc"
 myFocusFollowsMouse = True
-myBrowser = "firefox"
-myFileManager = "thunar"
+myBrowser = "brave"
+myFileManager = "nemo"
 
 windowCount :: X (Maybe String)
 windowCount = gets $ Just . show . length . W.integrate' . W.stack . W.workspace . W.current . windowset
@@ -115,9 +115,10 @@ myManageHook = composeAll
     , className =? "toolbar" --> doFloat
     , title =? "Save As..." --> doFloat
     , className =? "Arandr" --> doCenterFloat
+    , resource =? "brave" --> doShift (myWorkspaces !! 2)
     , resource =? "telegram-desktop" --> doShift (myWorkspaces !! 3)
-    , (className =? "firefox" <&&> title =? "Picture-in-Picture") --> doFloat
-    , (className =? "firefox" <&&> resource =? "Dialog") --> doFloat
+    , (className =? "Brave-browser" <&&> title =? "Picture in picture") --> doFloat
+    , (className =? "Brave-browser" <&&> resource =? "Dialog") --> doFloat
     , isFullscreen --> doFullFloat
     , isDialog --> doFloat
     , resource =? "desktop_window" --> doIgnore

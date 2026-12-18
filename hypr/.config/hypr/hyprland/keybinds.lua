@@ -1,7 +1,15 @@
 require("hyprland.variables")
 
+------------------
+---- GESTURES ----
+------------------
+hl.gesture({ fingers = 3, direction = "pinch",     action = "fullscreen" })
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+
 hl.bind("SUPER + RETURN",                   hl.dsp.exec_cmd(terminal))
+hl.bind("SUPER + T",                        hl.dsp.exec_cmd(terminal .. " --class floating-term"))
 hl.bind("SUPER + Q",                        hl.dsp.window.close())
+hl.bind("SUPER + SHIFT + Q",                hl.dsp.window.close({ force = true }))
 hl.bind("SUPER + L",                        hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + F",                        hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind("SUPER + B",                        hl.dsp.exec_cmd(browser))
@@ -24,8 +32,8 @@ hl.bind("SUPER + right",                    hl.dsp.focus({ direction = "right" }
 hl.bind("SUPER + up",                       hl.dsp.focus({ direction = "up" }))
 hl.bind("SUPER + down",                     hl.dsp.focus({ direction = "down" }))
 
-for i = 1, 10 do
-local key = i % 10 -- 10 maps to key 0
+for i = 1, 6 do
+local key = i % 6 -- 10 maps to key 0
 hl.bind("SUPER + " .. key,              hl.dsp.focus({ workspace = i}))
 hl.bind("SUPER + SHIFT + " .. key,      hl.dsp.window.move({ workspace = i }))
 end
